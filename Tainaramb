@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tainara Maciel Borba</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f5f2;
+  --card:#ffffff;
+  --text:#1a1a1a;
+  --muted:#6b6b6b;
+  --accent:#c9a96e;
+  --accent-light:#f0e8d8;
+  --border:rgba(0,0,0,0.08);
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}
+
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,245,242,0.93);
+  backdrop-filter:blur(8px);
+  border-bottom:0.5px solid var(--border);
+  padding:0 2rem;
+  display:flex;justify-content:space-between;align-items:center;height:56px;
+}
+.nav-logo{font-family:var(--serif);font-size:18px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:12px;font-weight:400;color:var(--muted);text-decoration:none;letter-spacing:0.8px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+.hero{padding:5rem 2rem 3.5rem;max-width:920px;margin:0 auto}
+.hero-tag{display:inline-block;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:4px 14px;border-radius:100px;margin-bottom:1.5rem}
+.hero h1{font-family:var(--serif);font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.08;letter-spacing:-1px;margin-bottom:1.25rem;max-width:680px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-bio{font-size:16px;color:var(--muted);max-width:560px;margin-bottom:2rem;font-weight:300;line-height:1.75}
+.hero-contacts{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.contact-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;padding:7px 14px;border:0.5px solid var(--border);border-radius:100px;transition:all .2s;background:var(--card)}
+.contact-pill:hover{color:var(--text);border-color:rgba(0,0,0,0.2)}
+
+/* DIVIDER */
+.divider{max-width:920px;margin:0 auto;padding:0 2rem;border-top:0.5px solid var(--border)}
+
+/* SECTION */
+section{max-width:920px;margin:0 auto;padding:3.5rem 2rem}
+.section-label{font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:2rem}
+
+/* EXPERIÊNCIA */
+.exp-item{margin-bottom:2rem;padding-bottom:2rem;border-bottom:0.5px solid var(--border)}
+.exp-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.5rem;flex-wrap:wrap}
+.exp-title{font-family:var(--serif);font-size:1.15rem}
+.exp-period{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}
+.exp-company{font-size:13px;color:var(--accent);font-weight:500;margin-bottom:.75rem}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.exp-list li{font-size:14px;color:var(--muted);font-weight:300;padding-left:14px;position:relative;line-height:1.65}
+.exp-list li::before{content:"—";position:absolute;left:0;color:var(--accent);font-size:11px;top:3px}
+
+/* SERVIÇOS */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.service-card{background:var(--card);border:0.5px solid var(--border);border-radius:16px;padding:1.5rem 1.25rem;transition:transform .2s}
+.service-card:hover{transform:translateY(-2px)}
+.service-icon{font-size:20px;margin-bottom:.75rem;color:var(--accent)}
+.service-title{font-family:var(--serif);font-size:1rem;margin-bottom:.4rem}
+.service-desc{font-size:13px;color:var(--muted);font-weight:300;line-height:1.6}
+
+/* COMPETÊNCIAS */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:2rem}
+.skill-block{background:var(--card);border:0.5px solid var(--border);border-radius:16px;padding:1.25rem}
+.skill-name{font-size:13px;font-weight:500;margin-bottom:.35rem;color:var(--text)}
+.skill-desc{font-size:13px;color:var(--muted);font-weight:300;line-height:1.55}
+
+/* FERRAMENTAS */
+.tools-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.tool-tag{font-size:12px;font-weight:400;color:var(--text);background:var(--card);border:0.5px solid var(--border);padding:5px 12px;border-radius:100px}
+
+/* FORMAÇÃO */
+.edu-item{margin-bottom:1.5rem}
+.edu-title{font-family:var(--serif);font-size:1rem;margin-bottom:2px}
+.edu-sub{font-size:13px;color:var(--muted);font-weight:300}
+
+/* VOLUNTARIADO */
+.vol-card{background:var(--card);border:0.5px solid var(--border);border-radius:16px;padding:1.5rem 1.25rem}
+.vol-title{font-family:var(--serif);font-size:1.05rem;margin-bottom:.3rem}
+.vol-org{font-size:13px;color:var(--accent);font-weight:500;margin-bottom:.75rem}
+
+/* CONTATO */
+.contact-block{background:var(--text);color:#fff;border-radius:24px;padding:3.5rem 2.5rem;margin-top:2rem}
+.contact-block h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.12;max-width:420px;margin-bottom:1.5rem}
+.contact-block h2 em{color:var(--accent);font-style:italic}
+.contact-links{display:flex;gap:.75rem;flex-wrap:wrap}
+.c-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,0.65);text-decoration:none;padding:8px 16px;border:0.5px solid rgba(255,255,255,0.2);border-radius:100px;transition:all .2s}
+.c-link:hover{color:#fff;border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.06)}
+
+footer{border-top:0.5px solid var(--border);padding:1.75rem 2rem;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.3px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero{animation:fadeUp .6s ease both}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Tainara Maciel</span>
+  <ul class="nav-links">
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#competencias">Competências</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Analista de Mídias Sociais</div>
+  <h1>Estratégia, conteúdo e <em>resultados</em> nas redes sociais.</h1>
+  <p class="hero-bio">Sou analista de mídias com mais de 5 anos de experiência em marketing e comunicação. Gerencio presença digital, crio estratégias de conteúdo, monitoro métricas e otimizo campanhas — com visão tanto operacional quanto estratégica.</p>
+  <div class="hero-contacts">
+    <a href="mailto:tainaramacielborba@gmail.com" class="contact-pill">✉ tainaramacielborba@gmail.com</a>
+    <a href="tel:+5547992695222" class="contact-pill">☎ (47) 99269-5222</a>
+    <a href="https://instagram.com/tainaramacielb" class="contact-pill">⊙ @tainaramacielb</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <p class="section-label">Experiência profissional</p>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div class="exp-title">Analista de Mídias Sociais</div>
+      <div class="exp-period">Cargo atual</div>
+    </div>
+    <div class="exp-company">OF3D Academy / Ander Alencar</div>
+    <ul class="exp-list">
+      <li>Planejamento, criação e gerenciamento de conteúdo para Instagram, Facebook, LinkedIn e YouTube, com consistência estratégica de marca.</li>
+      <li>Monitoramento de métricas e desempenho das redes sociais, com relatórios semanais e mensais que orientam decisões e otimizam campanhas.</li>
+      <li>Fortalecimento da presença online da marca e apoio ao time de vendas em ações promocionais, eventos e campanhas.</li>
+      <li>Projetos pontuais de endomarketing e identificação de oportunidades para aprimorar comunicação e posicionamento.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div class="exp-title">Customer Success Specialist</div>
+      <div class="exp-period">Set 2021 – Jun 2024</div>
+    </div>
+    <div class="exp-company">OF3D Academy</div>
+    <ul class="exp-list">
+      <li>Atendimento e suporte a alunos, garantindo jornada positiva desde o ingresso até a fidelização.</li>
+      <li>Gestão de comunidades de alunos, atualização de conteúdos em salas virtuais e emissão de certificados via Hotmart.</li>
+      <li>Suporte em ações de vendas e lançamentos de cursos, desenvolvendo habilidades em pós-venda e relacionamento com cliente.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div class="exp-title">Líder de Comunicação e Marketing</div>
+      <div class="exp-period">Voluntária</div>
+    </div>
+    <div class="exp-company">Igreja Onda Dura</div>
+    <ul class="exp-list">
+      <li>Planejamento e criação de conteúdos criativos para redes sociais da instituição.</li>
+      <li>Divulgação e cobertura de eventos internos e externos, produção de stories.</li>
+      <li>Organização e liderança da equipe de voluntários de comunicação.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <p class="section-label">O que eu ofereço</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <div class="service-title">Gestão de Redes Sociais</div>
+      <p class="service-desc">Planejamento editorial, criação e publicação de conteúdo para Instagram, LinkedIn, Facebook e YouTube.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◎</div>
+      <div class="service-title">Análise de Métricas</div>
+      <p class="service-desc">Acompanhamento de alcance, engajamento, CTR e conversão com relatórios semanais e mensais orientados a resultados.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <div class="service-title">Estratégia de Conteúdo</div>
+      <p class="service-desc">Calendário editorial, definição de público-alvo, storytelling e posicionamento de marca nas redes sociais.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◇</div>
+      <div class="service-title">Tráfego Pago</div>
+      <p class="service-desc">Configuração e gerenciamento de anúncios no Meta Ads (Instagram e Facebook) e LinkedIn Ads.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⊛</div>
+      <div class="service-title">Copywriting</div>
+      <p class="service-desc">Textos persuasivos para legendas, bio, stories e carrosséis com foco em engajamento e conversão.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◉</div>
+      <div class="service-title">Design e Edição</div>
+      <p class="service-desc">Criação de peças visuais e vídeos com Canva, CapCut e Photoshop, alinhados à identidade da marca.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPETÊNCIAS -->
+<section id="competencias">
+  <p class="section-label">Competências técnicas</p>
+  <div class="skills-wrap">
+    <div class="skill-block">
+      <div class="skill-name">Planejamento estratégico</div>
+      <p class="skill-desc">Calendário de conteúdos, definição de público-alvo e campanhas alinhadas a metas de alcance, engajamento e conversão.</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-name">Gestão de conteúdo</div>
+      <p class="skill-desc">Produção de posts, textos persuasivos e storytelling em Reels, Stories, TikTok e carrossel.</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-name">SEO para redes sociais</div>
+      <p class="skill-desc">Aplicação estratégica de palavras-chave e hashtags para ampliar a visibilidade orgânica dos conteúdos.</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-name">Pensamento analítico</div>
+      <p class="skill-desc">Interpretação de dados e transformação em insights estratégicos para tomada de decisão.</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-name">Gestão de crises</div>
+      <p class="skill-desc">Atuação rápida e responsável diante de comentários ou situações negativas nas redes sociais.</p>
+    </div>
+    <div class="skill-block">
+      <div class="skill-name">Comunicação assertiva</div>
+      <p class="skill-desc">Clareza na transmissão da identidade da marca e interação estratégica com o público.</p>
+    </div>
+  </div>
+
+  <p style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-top:2.5rem;margin-bottom:.75rem;font-weight:500">Ferramentas</p>
+  <div class="tools-row">
+    <span class="tool-tag">Canva</span>
+    <span class="tool-tag">CapCut</span>
+    <span class="tool-tag">Photoshop</span>
+    <span class="tool-tag">Meta Ads</span>
+    <span class="tool-tag">LinkedIn Ads</span>
+    <span class="tool-tag">Hotmart</span>
+    <span class="tool-tag">Notion</span>
+    <span class="tool-tag">Trello</span>
+    <span class="tool-tag">Asana</span>
+    <span class="tool-tag">Miro</span>
+    <span class="tool-tag">Excel</span>
+    <span class="tool-tag">ChatGPT Pro</span>
+    <span class="tool-tag">Gemini</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORMAÇÃO -->
+<section id="formacao">
+  <p class="section-label">Formação & capacitações</p>
+  <div class="edu-item">
+    <div class="edu-title">Graduação em Marketing</div>
+    <div class="edu-sub">Faculdade Unisociesc, Blumenau — cursando (conclusão: 2026)</div>
+  </div>
+  <p style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-top:2rem;margin-bottom:1rem;font-weight:500">Cursos & certificações</p>
+  <div class="tools-row">
+    <span class="tool-tag">Análise de Dados – Escola Conquer</span>
+    <span class="tool-tag">Tráfego Pago</span>
+    <span class="tool-tag">SEO e Marketing de Conteúdo – Santander</span>
+    <span class="tool-tag">Storytelling – Santander</span>
+    <span class="tool-tag">Branding – Escola Conquer</span>
+    <span class="tool-tag">Rapport e Influência – Escola Conquer</span>
+    <span class="tool-tag">Marketing Digital – Leandro Ladeira</span>
+    <span class="tool-tag">Stories 10x – Leandro Ladeira</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTATO -->
+<section id="contato">
+  <p class="section-label">Vamos trabalhar juntos</p>
+  <div class="contact-block">
+    <h2>Pronta para levar sua marca ao próximo <em>nível</em>?</h2>
+    <div class="contact-links">
+      <a href="mailto:tainaramacielborba@gmail.com" class="c-link">✉ tainaramacielborba@gmail.com</a>
+      <a href="tel:+5547992695222" class="c-link">☎ (47) 99269-5222</a>
+      <a href="https://instagram.com/tainaramacielb" class="c-link">⊙ @tainaramacielb</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Tainara Maciel Borba · Analista de Mídias Sociais · Blumenau, SC</footer>
+
+</body>
+</html>
